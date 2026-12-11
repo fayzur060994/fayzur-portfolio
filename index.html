@@ -19,6 +19,13 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
 <link rel="stylesheet" href="styles.css" />
+<style>
+.hero-visual{position:relative;perspective:1200px}
+#hero3d{position:absolute;inset:-40px -20px;width:calc(100% + 40px);height:calc(100% + 80px);z-index:0;pointer-events:none}
+.portrait{position:relative;z-index:1;transform-style:preserve-3d;transition:transform .35s ease}
+.cap-card,.case-card,.ps-card,.tl-item{transform-style:preserve-3d;transition:transform .35s ease,box-shadow .35s ease}
+.cap-card:hover,.case-card:hover,.ps-card:hover{transform:translateY(-6px) rotateX(4deg) rotateY(-4deg);box-shadow:0 24px 50px rgba(0,0,0,.35)}
+</style>
 </head>
 <body>
 
@@ -60,7 +67,7 @@
     </div>
     <!-- Portrait / Property Intelligence visual.
          Portrait slot: replace the .monogram with <img src="assets/portrait.jpg" alt="Fayzur Rahman"> when a photo is provided. -->
-    <div class="hero-visual" aria-hidden="true">
+    <div class="hero-visual" aria-hidden="true"><canvas id="hero3d"></canvas>
       <div class="portrait">
         <div class="portrait-frame">
           <span class="monogram">FR</span>
@@ -424,5 +431,50 @@
 <button class="back-top" id="backTop" aria-label="Back to top">↑</button>
 
 <script src="script.js"></script>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script>
+(function(){
+  var canvas=document.getElementById('hero3d');
+  if(!canvas||typeof THREE==='undefined')return;
+  if(window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+  var renderer;
+  try{renderer=new THREE.WebGLRenderer({canvas:canvas,alpha:true,antialias:true});}catch(e){return;}
+  renderer.setPixelRatio(Math.min(window.devicePixelRatio||1,2));
+  var scene=new THREE.Scene();
+  var camera=new THREE.PerspectiveCamera(55,1,0.1,100);camera.position.z=7;
+  var group=new THREE.Group();scene.add(group);
+  var core=new THREE.Mesh(new THREE.IcosahedronGeometry(1.55,1),new THREE.MeshStandardMaterial({color:0x1d4ed8,wireframe:true,transparent:true,opacity:0.85}));
+  group.add(core);
+  var inner=new THREE.Mesh(new THREE.IcosahedronGeometry(0.95,0),new THREE.MeshStandardMaterial({color:0xf59e0b,flatShading:true,transparent:true,opacity:0.9}));
+  group.add(inner);
+  [2.25,2.7,3.15].forEach(function(r,i){
+    var ring=new THREE.Mesh(new THREE.TorusGeometry(r,0.018,8,140),new THREE.MeshBasicMaterial({color:i%2?0xf59e0b:0x38bdf8,transparent:true,opacity:0.55}));
+    ring.rotation.x=Math.PI/2.4+i*0.35;ring.rotation.y=i*0.6;group.add(ring);
+  });
+  var pts=[];for(var i=0;i<700;i++){pts.push((Math.random()-0.5)*11,(Math.random()-0.5)*7,(Math.random()-0.5)*5);}
+  var pg=new THREE.BufferGeometry();pg.setAttribute('position',new THREE.Float32BufferAttribute(pts,3));
+  group.add(new THREE.Points(pg,new THREE.PointsMaterial({color:0x93c5fd,size:0.035,transparent:true,opacity:0.8})));
+  scene.add(new THREE.AmbientLight(0xffffff,0.7));
+  var l1=new THREE.PointLight(0x38bdf8,2,30);l1.position.set(5,4,6);scene.add(l1);
+  var l2=new THREE.PointLight(0xf59e0b,1.6,30);l2.position.set(-5,-3,5);scene.add(l2);
+  var mx=0,my=0;
+  window.addEventListener('pointermove',function(e){mx=(e.clientX/window.innerWidth-0.5);my=(e.clientY/window.innerHeight-0.5);});
+  function resize(){var w=canvas.clientWidth||600,h=canvas.clientHeight||500;renderer.setSize(w,h,false);camera.aspect=w/h;camera.updateProjectionMatrix();}
+  resize();window.addEventListener('resize',resize);
+  var portrait=document.querySelector('.portrait');
+  (function animate(t){
+    requestAnimationFrame(animate);
+    var s=t*0.001;
+    core.rotation.y=s*0.35;core.rotation.x=s*0.18;
+    inner.rotation.y=-s*0.55;inner.rotation.z=s*0.25;
+    group.rotation.y+=((mx*0.9)-group.rotation.y)*0.05;
+    group.rotation.x+=((my*0.6)-group.rotation.x)*0.05;
+    group.position.y=Math.sin(s*1.2)*0.14;
+    if(portrait)portrait.style.transform='rotateY('+(mx*10)+'deg) rotateX('+(-my*8)+'deg)';
+    renderer.render(scene,camera);
+  })(0);
+})();
+</script>
 </body>
 </html>
