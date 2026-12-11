@@ -26,6 +26,34 @@
 .cap-card,.case-card,.ps-card,.tl-item{transform-style:preserve-3d;transition:transform .35s ease,box-shadow .35s ease}
 .cap-card:hover,.case-card:hover,.ps-card:hover{transform:translateY(-6px) rotateX(4deg) rotateY(-4deg);box-shadow:0 24px 50px rgba(0,0,0,.35)}
 </style>
+
+<style id="creative-architect">
+:root{--gold:#f59e0b;--sky:#38bdf8;--ink:#070b14}
+html{scroll-behavior:smooth}
+body{background:radial-gradient(900px 600px at 85% -5%,rgba(56,189,248,.16),transparent 60%),radial-gradient(800px 600px at -10% 30%,rgba(245,158,11,.12),transparent 60%),radial-gradient(700px 500px at 50% 110%,rgba(59,130,246,.14),transparent 60%),#070b14}
+::selection{background:var(--gold);color:#111}
+body::before{content:"FAYZUR RAHMAN — SALES · AI · RESEARCH — ";position:fixed;top:38%;left:-4%;width:120%;font:800 clamp(60px,11vw,150px)/1 "Space Grotesk",sans-serif;letter-spacing:.02em;color:transparent;-webkit-text-stroke:1px rgba(148,197,253,.10);white-space:nowrap;pointer-events:none;z-index:0;animation:drift 36s linear infinite}
+@keyframes drift{from{transform:translateX(0)}to{transform:translateX(-18%)}}
+#cursorGlow{position:fixed;width:420px;height:420px;border-radius:50%;pointer-events:none;z-index:1;background:radial-gradient(circle,rgba(245,158,11,.14),rgba(56,189,248,.08) 40%,transparent 70%);transform:translate(-50%,-50%);mix-blend-mode:screen}
+.marquee{overflow:hidden;border-block:1px solid rgba(148,197,253,.22);background:rgba(10,16,30,.72);backdrop-filter:blur(10px);padding:14px 0;position:relative;z-index:2}
+.marquee-track{display:flex;gap:48px;width:max-content;animation:marq 26s linear infinite;font:700 15px "Space Grotesk",sans-serif;letter-spacing:.18em;color:#e5eefc}
+.marquee-track b{color:var(--gold)}
+@keyframes marq{to{transform:translateX(-50%)}}
+.cap-card,.case-card,.ps-card,.tl-item,.ai-chat-card,.map-panel,.chart-card{background:linear-gradient(160deg,rgba(255,255,255,.075),rgba(255,255,255,.025));border:1px solid rgba(148,197,253,.20);backdrop-filter:blur(14px);border-radius:22px;box-shadow:0 18px 45px rgba(0,0,0,.32),inset 0 1px 0 rgba(255,255,255,.10)}
+.sec-title{background:linear-gradient(92deg,#fff 20%,#93c5fd 55%,var(--gold));-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero-title .accent{background:linear-gradient(92deg,var(--sky),var(--gold));-webkit-background-clip:text;background-clip:text;color:transparent}
+.btn-primary{background:linear-gradient(92deg,#2563eb,var(--sky) 55%,var(--gold));border:none;box-shadow:0 12px 32px rgba(56,189,248,.35)}
+.btn-primary:hover{filter:brightness(1.12)}
+.pf-chip{animation:floaty 4.5s ease-in-out infinite;box-shadow:0 10px 26px rgba(0,0,0,.4)}
+.pf-2{animation-delay:-1.5s}.pf-3{animation-delay:-3s}
+@keyframes floaty{0%,100%{transform:translateY(0)}50%{transform:translateY(-10px)}}
+.reveal{opacity:0;transform:translateY(34px);transition:opacity .8s ease,transform .8s cubic-bezier(.2,.7,.2,1)}
+.reveal.in{opacity:1;transform:none}
+.tl{position:relative}
+.tl::before{content:"";position:absolute;left:8px;top:0;bottom:0;width:2px;background:linear-gradient(var(--sky),var(--gold),transparent);opacity:.55}
+.ai-step,.ai-tools span{border:1px solid rgba(245,158,11,.35);background:rgba(245,158,11,.07);border-radius:999px}
+@media(prefers-reduced-motion:reduce){.marquee-track,body::before,.pf-chip{animation:none}.reveal{opacity:1;transform:none}}
+</style>
 </head>
 <body>
 
@@ -83,6 +111,12 @@
   </div>
   <div class="scroll-hint" aria-hidden="true"><span class="scroll-line"></span> SCROLL</div>
 </header>
+
+
+<div class="marquee" aria-hidden="true"><div class="marquee-track">
+<span>TERRITORY SALES <b>◆</b></span><span>BDT 15CR+ TRACK RECORD <b>◆</b></span><span>AI AUTOMATION <b>◆</b></span><span>BUSINESS DEVELOPMENT <b>◆</b></span><span>ADAPTABLE · ANY INDUSTRY <b>◆</b></span><span>LONG-TERM COMMITMENT <b>◆</b></span><span>3,589 PROPERTIES SCREENED <b>◆</b></span><span>DEALER MANAGEMENT <b>◆</b></span>
+<span>TERRITORY SALES <b>◆</b></span><span>BDT 15CR+ TRACK RECORD <b>◆</b></span><span>AI AUTOMATION <b>◆</b></span><span>BUSINESS DEVELOPMENT <b>◆</b></span><span>ADAPTABLE · ANY INDUSTRY <b>◆</b></span><span>LONG-TERM COMMITMENT <b>◆</b></span><span>3,589 PROPERTIES SCREENED <b>◆</b></span><span>DEALER MANAGEMENT <b>◆</b></span>
+</div></div>
 
 <!-- ══════════════ 02 · WHAT I DO ══════════════ -->
 <section class="section" id="work">
@@ -474,6 +508,19 @@
     if(portrait)portrait.style.transform='rotateY('+(mx*10)+'deg) rotateX('+(-my*8)+'deg)';
     renderer.render(scene,camera);
   })(0);
+})();
+</script>
+
+<script>
+(function(){
+  var glow=document.createElement('div');glow.id='cursorGlow';document.body.appendChild(glow);
+  window.addEventListener('pointermove',function(e){glow.style.left=e.clientX+'px';glow.style.top=e.clientY+'px';});
+  var els=document.querySelectorAll('.cap-card,.case-card,.ps-card,.tl-item,.chart-card,.about-line,.ai-step');
+  els.forEach(function(el,i){el.classList.add('reveal');el.style.transitionDelay=((i%4)*70)+'ms';});
+  if('IntersectionObserver' in window){
+    var io=new IntersectionObserver(function(entries){entries.forEach(function(en){if(en.isIntersecting){en.target.classList.add('in');io.unobserve(en.target);}});},{threshold:0.12});
+    els.forEach(function(el){io.observe(el);});
+  }else{els.forEach(function(el){el.classList.add('in');});}
 })();
 </script>
 </body>
